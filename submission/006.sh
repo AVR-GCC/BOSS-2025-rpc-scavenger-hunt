@@ -54,10 +54,6 @@ for tx in $TRANSACTIONS_1; do
       then
         break
       fi
-      # RAW_TRANSACTION=$(bitcoin-cli getrawtransaction $TX_STR true)
-      # OUTPUTS=$(echo $RAW_TRANSACTION | jq .vin)
-      # echo "$index $RAW_TRANSACTION"
-      # break
       BLOCK_2_INDEX=$((BLOCK_2_INDEX + 1))
     done
   fi
