@@ -19,7 +19,7 @@ for tx in $TRANSACTION_IDS; do
     if [ "$TX_OUT" != "" ];
     then
       FINAL_RESULT=$(echo $TX_OUT | jq .scriptPubKey.address)
-      echo $FINAL_RESULT
+      echo $FINAL_RESULT | cut -c2-35
       break
     fi
     OUTPUT_COUNT=$(( OUTPUT_COUNT + 1 ))
