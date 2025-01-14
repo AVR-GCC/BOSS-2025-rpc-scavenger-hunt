@@ -43,7 +43,7 @@ for tx in $TRANSACTIONS_1; do
         CANDIDATE_TX_INPUT=$(echo $VIN2 | jq .txid)
         if [ $CANDIDATE_TX_INPUT = $tx ];
         then
-          echo $tx2
+          echo $tx2 | cut -c2-65
           FOUND2=1
           break
         fi
