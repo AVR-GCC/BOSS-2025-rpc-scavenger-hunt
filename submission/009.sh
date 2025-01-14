@@ -25,4 +25,4 @@ do
   j=$(($j + 1))
   VIN=$(echo $RAW_TRANSACTION | jq .vin[$j])
 done
-echo "$IN - $OUT" | bc
+echo "$IN * 10 ^ 8 - $OUT * 10 ^ 8" | bc
