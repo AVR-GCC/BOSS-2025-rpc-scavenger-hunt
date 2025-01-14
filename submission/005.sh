@@ -19,4 +19,4 @@ ADDRESS_2=$(echo $TRANSACTION_2 | jq .vout[$VOUT_2].scriptPubKey.hex | cut -c2-4
 ADDRESS_3=$(echo $TRANSACTION_3 | jq .vout[$VOUT_3].scriptPubKey.hex | cut -c2-45)
 MULTISIG_REDEEM_SCRIPT="51$ADDRESS_0$ADDRESS_1$ADDRESS_2${ADDRESS_3}54ae"
 DECODED=$(bitcoin-cli decodescript $MULTISIG_REDEEM_SCRIPT)
-echo $DECODED | jq .p2sh
+echo $DECODED | jq .p2sh | cut -c2-35
