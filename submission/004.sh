@@ -4,4 +4,4 @@ EXTENDED_PUB_KEY="xpub6Cx5tvq6nACSLJdra1A6WjqTo1SgeUZRFqsX5ysEtVBMwhCCRa4kfgFqaT
 DESCRIPTOR_INFO=$(bitcoin-cli getdescriptorinfo "tr($EXTENDED_PUB_KEY/100)")
 DESCRIPTOR=$(echo $DESCRIPTOR_INFO | jq .descriptor)
 command="bitcoin-cli deriveaddresses $DESCRIPTOR"
-eval $command
+eval $command | jq .[0]
